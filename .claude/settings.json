@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_FILE_PATH\" | grep -q 'output/drafts'; then grep -inwE 'unlock|leverage|game-changer|synergy|deep dive|seamless|robust|cutting-edge|empower|revolutionise' \"$CLAUDE_FILE_PATH\" && echo '⚠️ BANNED WORDS DETECTED — rewrite before approving' || echo '✅ No banned words found'; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_FILE_PATH\" | grep -q 'output/drafts'; then WC=$(wc -w < \"$CLAUDE_FILE_PATH\"); if [ $WC -gt 200 ]; then echo \"⚠️ Post is $WC words — over 200 word limit\"; fi; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_FILE_PATH\" | grep -q '.md$'; then npx prettier --write \"$CLAUDE_FILE_PATH\" 2>/dev/null; fi"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "*"
+    ]
+  }
+}
